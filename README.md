@@ -715,7 +715,7 @@ M-Pesa C2B Hakikisha API · Safaricom C2B Hakikisha · M-Pesa account name looku
 
 ## Console, Postman and local wiring
 
-**Console.** Start the service and open <http://localhost:8090/console/>. It is a single static page (no build step, nothing to install) with ten themes, a live health check, an endpoint explorer built from this service's controllers and panels for the common tasks. The console signs in with the same Basic Auth credentials Safaricom uses (`HAKIKISHA_USERNAME` and `HAKIKISHA_PASSWORD`), then runs name lookups and lists synced accounts.
+**Console.** Start the service and open <http://localhost:8090/console/>. It is a single static page (no build step, nothing to install) with ten themes, a live health check, an endpoint explorer built from this service's controllers and panels for the common tasks. The console signs in with the same Basic Auth credentials Safaricom uses (`HAKIKISHA_USERNAME` and `HAKIKISHA_PASSWORD`), then runs name lookups and lists synced accounts. The page also simulates the pay bill screen a payer sees on their phone, and a standalone copy is in `test-client/c2b-console.html` for opening it without the service running.
 
 **Postman.** Import both files from [`postman/`](postman/): `garbigo-c2b-hakikisha-service.postman_collection.json` and `garbigo-c2b-hakikisha-local.postman_environment.json`. Fill in the blank credentials in the environment (they are blank on purpose and must never be committed).
 
