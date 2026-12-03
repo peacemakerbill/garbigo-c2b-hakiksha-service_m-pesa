@@ -1,0 +1,354 @@
+{
+  "info": {
+    "_postman_id": "b1952c4a-633b-4266-b521-ec1453f7f174",
+    "name": "garbigo-c2b-hakikisha-service",
+    "description": "Safaricom C2B Hakikisha name lookup (port 8090). Run \"Generate access token\" first, then \"Name lookup\". The service reads its accounts from the Garbigo wallet service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "home",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url_c2b}}/",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": []
+            },
+            "description": "Plain landing response from the service."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Step 1 - Token",
+      "item": [
+        {
+          "name": "Generate access token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url_c2b}}/oauth2/v1/generate?grant_type=client_credentials",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "oauth2",
+                "v1",
+                "generate"
+              ],
+              "query": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                }
+              ]
+            },
+            "description": "Basic Auth with the HAKIKISHA_USERNAME / HAKIKISHA_PASSWORD from the service .env. The test script stores access_token for the next requests.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{hakikisha_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{hakikisha_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"token issued\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "if (j.access_token) { pm.collectionVariables.set(\"access_token\", j.access_token); pm.environment.set(\"access_token\", j.access_token); }",
+                  "pm.test(\"has expires_in\", function () { pm.expect(j.expires_in).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generate access token (wrong grant_type)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url_c2b}}/oauth2/v1/generate?grant_type=password",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "oauth2",
+                "v1",
+                "generate"
+              ],
+              "query": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                }
+              ]
+            },
+            "description": "Expect 400: grant_type must be client_credentials.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{hakikisha_username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{hakikisha_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"rejected\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step 2 - Name lookup",
+      "item": [
+        {
+          "name": "Name lookup by M-Pesa phone number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_c2b}}/api/v1/c2b/hakikisha/name-lookup",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "c2b",
+                "hakikisha",
+                "name-lookup"
+              ]
+            },
+            "description": "accountNumber is the customer phone number as saved on a Garbigo wallet (e.g. 2547XXXXXXXX). The shortcode must be the one in HAKIKISHA_SHORTCODE.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"{{$guid}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"accountNumber\": \"{{account_number}}\",\n  \"shortcode\": \"{{shortcode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"answered\", function () { pm.expect([200, 404]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Name lookup without a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_c2b}}/api/v1/c2b/hakikisha/name-lookup",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "c2b",
+                "hakikisha",
+                "name-lookup"
+              ]
+            },
+            "description": "Expect 401: the Bearer token is required.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"{{$guid}}\",\n  \"timestamp\": \"{{$isoTimestamp}}\",\n  \"accountNumber\": \"{{account_number}}\",\n  \"shortcode\": \"{{shortcode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"unauthorized\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Internal",
+      "item": [
+        {
+          "name": "List synced wallet accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_c2b}}/internal/accounts?page=0&size=20",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "internal",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "The wallet accounts this service has synced for lookups. Same Bearer token as above."
+          },
+          "response": []
+        },
+        {
+          "name": "List frozen accounts only",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_c2b}}/internal/accounts?page=0&size=20&frozen=true",
+              "host": [
+                "{{base_url_c2b}}"
+              ],
+              "path": [
+                "internal",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "frozen",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "account_number",
+      "value": "254700000000",
+      "type": "default"
+    },
+    {
+      "key": "base_url_c2b",
+      "value": "http://localhost:8090",
+      "type": "default"
+    },
+    {
+      "key": "hakikisha_password",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "hakikisha_username",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "shortcode",
+      "value": "600992",
+      "type": "default"
+    }
+  ]
+}

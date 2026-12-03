@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="Garbigo C2B Hakikisha"/>
+</p>
+
+<p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=00A651&height=240&section=header&text=C2B%20Hakikisha&fontSize=58&fontColor=ffffff&fontAlignY=34&desc=M-Pesa%20account%20name%20lookup%20microservice&descSize=20&descAlignY=58&animation=fadeIn" alt="C2B Hakikisha - M-Pesa account name lookup microservice banner" />
 </p>
 
@@ -708,3 +712,13 @@ M-Pesa C2B Hakikisha API · Safaricom C2B Hakikisha · M-Pesa account name looku
 <p align="center">
   <sub>Made with ☕ in Nairobi, Kenya · <a href="https://github.com/peacemakerbill">@peacemakerbill</a></sub>
 </p>
+
+## Console, Postman and local wiring
+
+**Console.** Start the service and open <http://localhost:8090/console/>. It is a single static page (no build step, nothing to install) with ten themes, a live health check, an endpoint explorer built from this service's controllers and panels for the common tasks. The console signs in with the same Basic Auth credentials Safaricom uses (`HAKIKISHA_USERNAME` and `HAKIKISHA_PASSWORD`), then runs name lookups and lists synced accounts.
+
+**Postman.** Import both files from [`postman/`](postman/): `garbigo-c2b-hakikisha-service.postman_collection.json` and `garbigo-c2b-hakikisha-local.postman_environment.json`. Fill in the blank credentials in the environment (they are blank on purpose and must never be committed).
+
+**CORS.** The service accepts browser calls from any `localhost` or `127.0.0.1` port, which covers `flutter run -d web-server` and the console. Add other origins with `CORS_ALLOWED_ORIGINS` (comma separated).
+
+**Ports used locally.** auth 8080, collection 8081, wallet 8084, C2B 8090.
