@@ -1,82 +1,131 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" width="100%" alt="Garbigo C2B Hakikisha"/>
+  <img src="docs/assets/banner.svg" width="100%" alt="Garbigo C2B Hakikisha: M-Pesa account name lookup for the Garbigo wallet"/>
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=00A651&height=240&section=header&text=C2B%20Hakikisha&fontSize=58&fontColor=ffffff&fontAlignY=34&desc=M-Pesa%20account%20name%20lookup%20microservice&descSize=20&descAlignY=58&animation=fadeIn" alt="C2B Hakikisha - M-Pesa account name lookup microservice banner" />
-</p>
+<div align="center">
 
-<h1 align="center">C2B Hakikisha API: M-Pesa Name Lookup Microservice</h1>
+[![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
+[![Spring Boot 4.x](https://img.shields.io/badge/Spring_Boot-4.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![MongoDB Spring Data](https://img.shields.io/badge/MongoDB-Spring_Data-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com)
+[![M-PESA Daraja C2B](https://img.shields.io/badge/M--PESA-Daraja_C2B-00A651?style=for-the-badge)](https://developer.safaricom.co.ke)
+[![Maven build](https://img.shields.io/badge/Maven-build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org)
 
-<p align="center">
-  <b>A production-minded Spring Boot 4 &amp; MongoDB implementation of Safaricom's <i>C2B Hakikisha</i> (account name validation) API, keyed on the customer's M-Pesa phone number.</b>
-</p>
+![Hakikisha name lookup](https://img.shields.io/badge/Hakikisha-name_lookup-0C7A5B?style=flat-square)
+[![Postman collection](https://img.shields.io/badge/Postman-collection-FF6C37?style=flat-square&logo=postman&logoColor=white)](#console-and-postman)
+![Port 8090](https://img.shields.io/badge/Port-8090-D9962B?style=flat-square)
+[![Last commit](https://img.shields.io/github/last-commit/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa?style=flat-square&color=0C7A5B)](https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa/commits/main)
+[![Issues](https://img.shields.io/github/issues/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa?style=flat-square&color=0C7A5B)](https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa/issues)
+[![Stars](https://img.shields.io/github/stars/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa?style=flat-square&color=0C7A5B)](https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa/stargazers)
 
-<p align="center">
-  <a href="https://github.com/peacemakerbill">
-    <img src="https://avatars.githubusercontent.com/u/262163756?v=4&s=200" width="110" height="110" alt="Bill Graham Peacemaker (peacemakerbill) GitHub profile picture" />
-  </a>
-  <br/>
-  <sub>Built by <a href="https://github.com/peacemakerbill"><b>Bill Graham Peacemaker</b></a> (<code>@peacemakerbill</code>) · Full-Stack Software Engineer · API Integration Specialist · Nairobi, Kenya</sub>
-</p>
+**[Quick start](#quick-start)** &nbsp;|&nbsp; **[Platform](#at-a-glance)** &nbsp;|&nbsp; **[Architecture](#architecture)** &nbsp;|&nbsp; **[Safaricom flow](#how-the-safaricom-c2b-hakikisha-flow-works)** &nbsp;|&nbsp; **[API](#api-reference)** &nbsp;|&nbsp; **[Wallet sync](#wallet-sync-job)** &nbsp;|&nbsp; **[Configuration](#configuration-reference)** &nbsp;|&nbsp; **[Troubleshooting](#troubleshooting)**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
-  <img src="https://img.shields.io/badge/Spring_Boot-4.2.0--SNAPSHOT-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 4.2.0-SNAPSHOT" />
-  <img src="https://img.shields.io/badge/MongoDB-Spring_Data-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB with Spring Data" />
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Apache Maven" />
-  <img src="https://img.shields.io/badge/M--PESA-C2B_Hakikisha-00A651?style=for-the-badge" alt="M-PESA C2B Hakikisha" />
-</p>
+</div>
 
-<p align="center">
-  <a href="https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa/stargazers"><img src="https://img.shields.io/github/stars/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
-  <a href="https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa/network/members"><img src="https://img.shields.io/github/forks/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa?style=for-the-badge&logo=github" alt="GitHub forks" /></a>
-  <a href="https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa/issues"><img src="https://img.shields.io/github/issues/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa?style=for-the-badge" alt="Open issues" /></a>
-  <a href="https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa/commits"><img src="https://img.shields.io/github/last-commit/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa?style=for-the-badge" alt="Last commit" /></a>
-  <img src="https://img.shields.io/github/repo-size/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa?style=for-the-badge" alt="Repository size" />
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge" alt="Pull requests welcome" />
-  <img src="https://img.shields.io/badge/Made_in-Nairobi,_Kenya-000000?style=for-the-badge" alt="Made in Nairobi, Kenya" />
-</p>
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#how-the-safaricom-c2b-hakikisha-flow-works">How it works</a> ·
-  <a href="#api-reference">API reference</a> ·
-  <a href="#configuration-reference">Configuration</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
-</p>
+**Garbigo C2B Hakikisha** is the provider side of Safaricom's Hakikisha API ("hakikisha" is Swahili for *make sure*). Before a customer pays a Garbigo paybill, Safaricom calls this service with an account number and gets back the account name, so the payer sees who they are about to pay. The customer's M-Pesa phone number is the account number. Lookups are answered from a local MongoDB copy of the wallet accounts, kept fresh by a scheduled sync from the Garbigo wallet service. It is a Spring Boot service on port **8090**.
 
-> ⭐ **If this saves you time integrating M-Pesa C2B Hakikisha, please star the repo.** It helps other Kenyan fintech developers find it.
+> **Disclaimer.** This is an independent project and is not affiliated with or endorsed by Safaricom. M-PESA is a trademark of Safaricom PLC. Follow Safaricom's current documentation for onboarding and go live.
 
-> **Disclaimer.** This is an independent, community-built project. It is **not** an official Safaricom product and is not affiliated with or endorsed by Safaricom PLC. M-PESA is a trademark of Safaricom. Always follow Safaricom's own C2B Hakikisha documentation for onboarding and go-live requirements.
+<img src="docs/assets/platform.svg" width="100%" alt="The Garbigo platform: the Flutter app talks to the auth, collection, messenger, wallet and C2B services. This service is highlighted."/>
 
----
+<a id="at-a-glance"></a>
 
-## Table of contents
+## <img src="docs/assets/icons/target.svg" width="30" height="30" align="top" alt=""/> At a glance
 
-1. [What is this?](#what-is-this)
-2. [Features](#features)
-3. [Architecture](#architecture)
-4. [How the Safaricom C2B Hakikisha flow works](#how-the-safaricom-c2b-hakikisha-flow-works)
-5. [Quick start](#quick-start)
-6. [Build and run](#build-and-run)
-7. [Configuration reference](#configuration-reference)
-8. [API reference](#api-reference)
-9. [Testing with Postman or curl](#testing-with-postman-or-curl)
-10. [Wallet sync job](#wallet-sync-job)
-11. [Data model and phone number matching](#data-model-and-phone-number-matching)
-12. [Compliance with the Safaricom documentation](#compliance-with-the-safaricom-documentation)
-13. [Going live](#going-live)
-14. [Security notes](#security-notes)
-15. [Project structure](#project-structure)
-16. [Troubleshooting](#troubleshooting)
-17. [Roadmap ideas](#roadmap-ideas)
-18. [Contributing](#contributing)
-19. [Author](#author)
+| | |
+|---|---|
+| **Service** | `garbigo-c2b-hakiksha-service_m-pesa` |
+| **Port** | `8090`. Console at `/console/` |
+| **Stack** | Java 21, Spring Boot 4.2, Spring Data MongoDB, scheduled sync |
+| **Data** | MongoDB collection of synced accounts, indexed by phone number |
+| **Exposes to Safaricom** | `POST /oauth2/v1/generate` for a token and `POST /api/v1/c2b/hakikisha/name-lookup` for the lookup |
+| **Reads from** | `garbigo-wallet-service` through `GET /internal/accounts` with `X-Internal-Api-Key` |
+| **Matches numbers** | `2547XXXXXXXX`, `+2547XXXXXXXX`, `07XXXXXXXX`, `01XXXXXXXX` and bare 9 digit forms all resolve to one account |
+| **Needs** | MongoDB, and the wallet service for the sync. The app starts without the wallet |
 
----
 
-## What is this?
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="quick-start"></a>
+
+## <img src="docs/assets/icons/rocket.svg" width="30" height="30" align="top" alt=""/> Quick start
+
+<img src="docs/assets/quickstart.svg" width="100%" alt="Three steps: clone, configure, run"/>
+
+### Values that must match the rest of the platform
+
+| `.env` variable | Must equal | Why |
+|---|---|---|
+| `WALLET_SERVICE_URL` | the wallet service address, `http://localhost:8084` | The account list is synced from there |
+| `INTERNAL_API_KEY` | `INTERNAL_API_KEY` in `garbigo-wallet-service` | The sync calls `GET /internal/accounts` with it |
+| `HAKIKISHA_USERNAME`, `HAKIKISHA_PASSWORD`, `HAKIKISHA_SHORTCODE` | what you register with Safaricom | Safaricom authenticates against the token endpoint with these |
+
+### Prerequisites
+
+- **Java 21**
+- **Maven 3.9+** (or the Maven wrapper, if your checkout includes `mvnw`)
+- **MongoDB** running locally, in Docker or on Atlas
+- Your **wallet service** running (only needed for the sync; the app itself starts without it)
+
+```bash
+# 1. Clone
+git clone https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa.git
+cd garbigo-c2b-hakiksha-service_m-pesa
+
+# 2. Start MongoDB (skip if you already have one)
+docker run -d --name c2b-mongo -p 27017:27017 mongo:8
+
+# 3. Create your .env (see the next section), then run
+mvn spring-boot:run
+```
+
+Create a `.env` file next to `pom.xml`:
+
+```properties
+SERVER_PORT=8090
+MONGODB_URI=mongodb://localhost:27017/garbigo-c2b-hakikisha
+
+# Wallet service that owns the accounts
+WALLET_SERVICE_URL=http://localhost:8084
+INTERNAL_API_KEY=<same value as the wallet service's INTERNAL_API_KEY>
+
+# What Safaricom will use against the token endpoint
+HAKIKISHA_SHORTCODE=600992
+HAKIKISHA_USERNAME=<choose a username>
+HAKIKISHA_PASSWORD=<choose a strong password>
+```
+
+> **Important:** write `.env` values **without quotes and without trailing spaces**. The file is read as a Java properties file, so `HAKIKISHA_PASSWORD="secret"` would include the quote characters in the password. Avoid backslashes in passwords too.
+
+When the service is healthy you will see lines like:
+
+```
+Tomcat started on port 8090 (http) with context path '/'
+Starting wallet sync (startup)
+Wallet sync complete: 42 accounts upserted, 0 stale removed, 1 page(s)
+```
+
+### Build and run
+
+```bash
+# Compile and package an executable jar
+mvn clean package
+
+# Run it (environment variables or a .env in the working directory)
+java -jar target/garbigo-c2b-hakikisha-service-m-pesa-0.0.1-SNAPSHOT.jar
+```
+
+**Notes**
+
+- `.env` is loaded from the **working directory** through `spring.config.import`. Real environment variables (Docker, Kubernetes, systemd) also work and take precedence over `.env`.
+- Running from **Spring Tools / Eclipse (STS)**? See [Troubleshooting](#troubleshooting) for the m2e "session scope" marker.
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="what-is-this"></a>
+
+## <img src="docs/assets/icons/info.svg" width="30" height="30" align="top" alt=""/> What is this?
 
 **C2B Hakikisha** ("hakikisha" is Swahili for *verify* or *make sure*) is a Safaricom M-Pesa API that lets a paybill owner confirm an account with Safaricom **before** a customer pays. Safaricom calls **your** service with an account number, and your service answers with the **account name**, so the payer can see who they are about to pay.
 
@@ -89,7 +138,11 @@ This microservice is the **provider side** of that API. It:
 
 It was built for the Smart Garbage System, [Garbigo](https://github.com/peacemakerbill?tab=repositories), but the sync source is a single, isolated client class, so adapting it to another account store is straightforward.
 
-## Features
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="features"></a>
+
+## <img src="docs/assets/icons/bolt.svg" width="30" height="30" align="top" alt=""/> Features
 
 | | |
 |---|---|
@@ -104,7 +157,11 @@ It was built for the Smart Garbage System, [Garbigo](https://github.com/peacemak
 | **Fail-fast startup** | Missing credentials or shortcode stop the app at boot instead of failing at 2 a.m. |
 | **Constant-time credential checks** | Credential comparison does not leak timing information. |
 
-## Architecture
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="architecture"></a>
+
+## <img src="docs/assets/icons/layers.svg" width="30" height="30" align="top" alt=""/> Architecture
 
 ```mermaid
 sequenceDiagram
@@ -133,7 +190,11 @@ sequenceDiagram
 - **Sync is additive and guarded.** Stale records are only removed after a *fully successful* run that returned at least one account.
 - **Opaque, short-lived tokens** are issued in memory (see [Security notes](#security-notes) for the multi-instance caveat).
 
-## How the Safaricom C2B Hakikisha flow works
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="how-the-safaricom-c2b-hakikisha-flow-works"></a>
+
+## <img src="docs/assets/icons/route.svg" width="30" height="30" align="top" alt=""/> How the Safaricom C2B Hakikisha flow works
 
 This section follows Safaricom's *C2B Hakikisha API Documentation* (document version 1.0, 15 Oct 2024). In this flow **you are the API provider** and Safaricom is the client. You give Safaricom your URLs and credentials, and Safaricom calls you.
 
@@ -198,70 +259,11 @@ Success response (`200 OK`):
 
 All lookup errors have the shape `{ "requestId": "...", "errorMessage": "..." }`.
 
-## Quick start
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-### Prerequisites
+<a id="configuration-reference"></a>
 
-- **Java 21**
-- **Maven 3.9+** (or the Maven wrapper, if your checkout includes `mvnw`)
-- **MongoDB** running locally, in Docker or on Atlas
-- Your **wallet service** running (only needed for the sync; the app itself starts without it)
-
-```bash
-# 1. Clone
-git clone https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa.git
-cd garbigo-c2b-hakikisha-service-m-pesa
-
-# 2. Start MongoDB (skip if you already have one)
-docker run -d --name c2b-mongo -p 27017:27017 mongo:8
-
-# 3. Create your .env (see the next section), then run
-mvn spring-boot:run
-```
-
-Create a `.env` file next to `pom.xml`:
-
-```properties
-SERVER_PORT=8090
-MONGODB_URI=mongodb://localhost:27017/garbigo-c2b-hakikisha
-
-# Wallet service that owns the accounts
-WALLET_SERVICE_URL=http://localhost:8084
-INTERNAL_API_KEY=<same value as the wallet service's INTERNAL_API_KEY>
-
-# What Safaricom will use against the token endpoint
-HAKIKISHA_SHORTCODE=600992
-HAKIKISHA_USERNAME=<choose a username>
-HAKIKISHA_PASSWORD=<choose a strong password>
-```
-
-> **Important:** write `.env` values **without quotes and without trailing spaces**. The file is read as a Java properties file, so `HAKIKISHA_PASSWORD="secret"` would include the quote characters in the password. Avoid backslashes in passwords too.
-
-When the service is healthy you will see lines like:
-
-```
-Tomcat started on port 8090 (http) with context path '/'
-Starting wallet sync (startup)
-Wallet sync complete: 42 accounts upserted, 0 stale removed, 1 page(s)
-```
-
-## Build and run
-
-```bash
-# Compile and package an executable jar
-mvn clean package
-
-# Run it (environment variables or a .env in the working directory)
-java -jar target/garbigo-c2b-hakikisha-service-m-pesa-0.0.1-SNAPSHOT.jar
-```
-
-**Notes**
-
-- The project uses a Spring Boot **snapshot** parent, so the first build needs network access to `https://repo.spring.io/snapshot` (already declared in `pom.xml`). Pin to a release version once Spring Boot 4.2.0 is generally available.
-- `.env` is loaded from the **working directory** through `spring.config.import`. Real environment variables (Docker, Kubernetes, systemd) also work and take precedence over `.env`.
-- Running from **Spring Tools / Eclipse (STS)**? See [Troubleshooting](#troubleshooting) for the m2e "session scope" marker.
-
-## Configuration reference
+## <img src="docs/assets/icons/sliders.svg" width="30" height="30" align="top" alt=""/> Configuration reference
 
 Every setting lives in `src/main/resources/application.yml` and can be overridden by an environment variable or `.env`.
 
@@ -285,7 +287,11 @@ Every setting lives in `src/main/resources/application.yml` and can be overridde
 
 The service **refuses to start** if `INTERNAL_API_KEY`, `HAKIKISHA_USERNAME` or `HAKIKISHA_PASSWORD` is missing, by design.
 
-## API reference
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="api-reference"></a>
+
+## <img src="docs/assets/icons/code.svg" width="30" height="30" align="top" alt=""/> API reference
 
 Base URL (local): `http://localhost:8090`
 
@@ -391,7 +397,11 @@ Response (`200`), in the same envelope as the wallet service:
 
 This endpoint returns personal data (names, phone numbers, e-mails) and accepts the same Bearer token as the name lookup, so anyone holding a valid token can read it. Limit who receives the Basic Auth credentials and keep the service behind TLS.
 
-## Testing with Postman or curl
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="testing-with-postman-or-curl"></a>
+
+## <img src="docs/assets/icons/flask.svg" width="30" height="30" align="top" alt=""/> Testing with Postman or curl
 
 ### curl
 
@@ -467,7 +477,11 @@ pm.collectionVariables.set("hakikisha_access_token", pm.response.json().access_t
 | No Token | remove the `Authorization` header | `401` Missing or invalid access token |
 | Bad Credentials | wrong Basic Auth password | `401` Client credentials are invalid |
 
-## Wallet sync job
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="wallet-sync-job"></a>
+
+## <img src="docs/assets/icons/refresh.svg" width="30" height="30" align="top" alt=""/> Wallet sync job
 
 The lookup table is filled by a scheduled job, `WalletSyncScheduler` and `WalletSyncService`.
 
@@ -516,7 +530,11 @@ The expected wallet response shape:
 | Wallet is back | `INFO Wallet service is reachable again - sync recovered` |
 | Success | `INFO Wallet sync complete: N accounts upserted, M stale removed, P page(s)` |
 
-## Data model and phone number matching
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="data-model-and-phone-number-matching"></a>
+
+## <img src="docs/assets/icons/database.svg" width="30" height="30" align="top" alt=""/> Data model and phone number matching
 
 Accounts live in the `wallet_accounts` collection (`WalletAccount`):
 
@@ -546,7 +564,11 @@ Accounts live in the `wallet_accounts` collection (`WalletAccount`):
 - Accounts **without** an M-Pesa number cannot be looked up.
 - If **two active accounts share the same M-Pesa number**, the lookup is rejected as *Invalid account number* and a warning is logged, rather than guessing whose name to return.
 
-## Compliance with the Safaricom documentation
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="compliance-with-the-safaricom-documentation"></a>
+
+## <img src="docs/assets/icons/shield.svg" width="30" height="30" align="top" alt=""/> Compliance with the Safaricom documentation
 
 | Safaricom documentation | This service |
 |---|---|
@@ -567,7 +589,11 @@ Accounts live in the `wallet_accounts` collection (`WalletAccount`):
 - **`401` on the lookup endpoint** for a missing, invalid or expired Bearer token uses the same `errorCode`/`errorMessage` shape as the token endpoint.
 - **`Invalid shortcode`** (`400`) is returned when the shortcode does not match your configured paybill.
 
-## Going live
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="going-live"></a>
+
+## <img src="docs/assets/icons/rocket.svg" width="30" height="30" align="top" alt=""/> Going live
 
 1. **Expose the service over HTTPS.** Put it behind a TLS-terminating reverse proxy or gateway. For local testing, a tunnel such as ngrok or Cloudflare Tunnel works.
 2. **Give Safaricom** your token URL (`https://<host>/oauth2/v1/generate?grant_type=client_credentials`), your lookup URL (`https://<host>/api/v1/c2b/hakikisha/name-lookup`), the username and password, and your shortcode, as required by their onboarding process.
@@ -575,7 +601,11 @@ Accounts live in the `wallet_accounts` collection (`WalletAccount`):
 4. **Confirm the sync** has completed at least once (`Wallet sync complete`) so lookups have data.
 5. **Restrict access** at the network layer where you can (firewall or gateway rules) in addition to the credentials.
 
-## Security notes
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="security-notes"></a>
+
+## <img src="docs/assets/icons/shield.svg" width="30" height="30" align="top" alt=""/> Security notes
 
 - Credentials are compared in **constant time**, and secrets are **never logged**. Only the reason for a rejection is logged (missing header, wrong username, wrong password). Lengths are logged at `DEBUG` only.
 - Access tokens are **random 256-bit, opaque and short-lived**. They are held **in memory**, so a restart invalidates them and Safaricom simply requests a new one.
@@ -584,10 +614,14 @@ Accounts live in the `wallet_accounts` collection (`WalletAccount`):
 - Terminate TLS in front of the service. Basic Auth and Bearer tokens must never travel over plain HTTP outside local development.
 - The name lookup returns only the account **name**. Other wallet fields (phones, e-mails, provider details) are stored and readable through `GET /internal/accounts`, which uses the same Bearer token, so protect the token credentials accordingly. `INTERNAL_API_KEY` is used only inside the service, when it calls the wallet service.
 
-## Project structure
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="project-structure"></a>
+
+## <img src="docs/assets/icons/folder.svg" width="30" height="30" align="top" alt=""/> Project structure
 
 ```
-garbigo-c2b-hakikisha-service-m-pesa
+garbigo-c2b-hakiksha-service_m-pesa
 ├── pom.xml
 ├── .env                       # local secrets, git-ignored
 ├── .env.example
@@ -609,7 +643,33 @@ garbigo-c2b-hakikisha-service-m-pesa
         └── META-INF/additional-spring-configuration-metadata.json
 ```
 
-## Troubleshooting
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="console-and-postman"></a>
+
+## <img src="docs/assets/icons/terminal.svg" width="30" height="30" align="top" alt=""/> Console and Postman
+
+**Console.** Start the service and open <http://localhost:8090/console/>. It is one static page with ten themes, a live health check, an endpoint explorer built from this service's controllers and panels for the common tasks. The console signs in with the same Basic Auth login Safaricom uses (`HAKIKISHA_USERNAME` and `HAKIKISHA_PASSWORD`), then runs name lookups and lists synced accounts. It also simulates the pay bill screen a payer sees on a phone. A standalone copy in `test-client/c2b-console.html` opens without the service running.
+
+**Postman.** Import both files from [`postman/`](postman/): `garbigo-c2b-hakikisha-service.postman_collection.json` and `garbigo-c2b-hakikisha-local.postman_environment.json`. Fill in the blank credentials in the environment. They are blank on purpose and must never be committed.
+
+**CORS.** Browser calls from any `localhost` or `127.0.0.1` port are accepted, which covers `flutter run -d web-server` and the console. Add other origins with `CORS_ALLOWED_ORIGINS` (comma separated).
+
+**Ports used locally.**
+
+| Service | Port |
+|---|---|
+| Auth | 8080 |
+| Collection | 8081 |
+| Messenger | 8082 |
+| Wallet | 8084 |
+| C2B Hakikisha | 8090 |
+
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="troubleshooting"></a>
+
+## <img src="docs/assets/icons/bug.svg" width="30" height="30" align="top" alt=""/> Troubleshooting
 
 <details>
 <summary><b>Startup fails with <code>Could not resolve placeholder 'INTERNAL_API_KEY'</code></b></summary>
@@ -650,7 +710,11 @@ The next attempt happens after `HAKIKISHA_SYNC_INTERVAL_MINUTES`, or restart thi
 This is a known m2e (Eclipse Maven integration) issue reported with maven-jar-plugin 3.5.0. The project pins `maven-jar-plugin.version` to `3.4.2` as a workaround. Then use *Maven > Update Project* with *Force Update of Snapshots/Releases*, or update m2e through *Help > Check for Updates*.
 </details>
 
-## Roadmap ideas
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
+
+<a id="roadmap-ideas"></a>
+
+## <img src="docs/assets/icons/compass.svg" width="30" height="30" align="top" alt=""/> Roadmap ideas
 
 Suggestions for contributors, not commitments:
 
@@ -662,63 +726,28 @@ Suggestions for contributors, not commitments:
 - [ ] OpenAPI / Swagger documentation
 - [ ] GitHub Actions CI
 
-## Contributing
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-Issues and pull requests are welcome.
+<a id="contributing"></a>
 
-1. Fork the repository and create a branch: `git checkout -b feature/my-improvement`
-2. Make your change and keep the code style consistent.
-3. Commit with a clear message and open a pull request describing what and why.
+## <img src="docs/assets/icons/git.svg" width="30" height="30" align="top" alt=""/> Contributing
 
-Found a bug or have an M-Pesa integration question? [Open an issue](https://github.com/peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa/issues).
+1. Fork the repository and create a branch: `git checkout -b feature/short-name`.
+2. Make the change and keep it small and focused. Match the style of the code around it.
+3. Build before you push. For the Java services run `./mvnw -q -DskipTests compile`; for the Flutter app run `flutter analyze`.
+4. Write a commit message that says what changed and why, in the imperative: `Add route optimisation to collector trips`.
+5. Open a pull request against `main` and describe how you tested it.
 
-## Author
+Never commit secrets. Keep keys in `.env` files that are ignored by git, and share only the `.env.example` template.
 
-<table>
-  <tr>
-    <td align="center" width="180">
-      <a href="https://github.com/peacemakerbill">
-        <img src="https://avatars.githubusercontent.com/u/262163756?v=4&s=160" width="120" height="120" alt="Bill Graham Peacemaker, GitHub @peacemakerbill" /><br/>
-        <sub><b>Bill Graham Peacemaker</b></sub>
-      </a>
-    </td>
-    <td>
-      <b>Full-Stack Software Engineer · API Integration Specialist</b><br/>
-      Nairobi, Kenya<br/><br/>
-      <a href="https://github.com/peacemakerbill"><img src="https://img.shields.io/badge/GitHub-@peacemakerbill-181717?style=for-the-badge&logo=github" alt="GitHub @peacemakerbill" /></a>
-      <a href="https://github.com/peacemakerbill?tab=followers"><img src="https://img.shields.io/github/followers/peacemakerbill?style=for-the-badge&logo=github&label=Followers" alt="GitHub followers" /></a>
-      <br/><br/>
-      More from me: <a href="https://github.com/peacemakerbill?tab=repositories">all repositories</a>
-      <a href="https://github.com/peacemakerbill?tab=repositories">all repositories</a>
-    </td>
-  </tr>
-</table>
+<img src="docs/assets/divider.svg" width="100%" alt=""/>
 
-### Star history
+<a id="author"></a>
 
-<a href="https://star-history.com/#peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa&Date">
-  <img src="https://api.star-history.com/svg?repos=peacemakerbill/garbigo-c2b-hakikisha-service-m-pesa&type=Date" alt="Star history chart for garbigo-c2b-hakikisha-service-m-pesa" width="600" />
-</a>
+## <img src="docs/assets/icons/user.svg" width="30" height="30" align="top" alt=""/> Author
 
----
+**Bill Graham Peacemaker**, Nairobi, Kenya. Backend and mobile engineer building the Garbigo smart waste platform.
 
-<details>
-<summary>Search keywords</summary>
+[![GitHub](https://img.shields.io/badge/GitHub-peacemakerbill-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/peacemakerbill)
 
-M-Pesa C2B Hakikisha API · Safaricom C2B Hakikisha · M-Pesa account name lookup · paybill account validation · M-Pesa name validation · Safaricom Daraja · Daraja API Spring Boot · M-Pesa Spring Boot microservice · M-Pesa Java · Spring Boot 4 · Java 21 · MongoDB · REST API · OAuth2 client credentials · Basic Auth to Bearer token · fintech Kenya · mobile money API · paybill shortcode · Kenya developers · Nairobi · Garbigo
-
-</details>
-
-<p align="center">
-  <sub>Made with ☕ in Nairobi, Kenya · <a href="https://github.com/peacemakerbill">@peacemakerbill</a></sub>
-</p>
-
-## Console, Postman and local wiring
-
-**Console.** Start the service and open <http://localhost:8090/console/>. It is a single static page (no build step, nothing to install) with ten themes, a live health check, an endpoint explorer built from this service's controllers and panels for the common tasks. The console signs in with the same Basic Auth credentials Safaricom uses (`HAKIKISHA_USERNAME` and `HAKIKISHA_PASSWORD`), then runs name lookups and lists synced accounts. The page also simulates the pay bill screen a payer sees on their phone, and a standalone copy is in `test-client/c2b-console.html` for opening it without the service running.
-
-**Postman.** Import both files from [`postman/`](postman/): `garbigo-c2b-hakikisha-service.postman_collection.json` and `garbigo-c2b-hakikisha-local.postman_environment.json`. Fill in the blank credentials in the environment (they are blank on purpose and must never be committed).
-
-**CORS.** The service accepts browser calls from any `localhost` or `127.0.0.1` port, which covers `flutter run -d web-server` and the console. Add other origins with `CORS_ALLOWED_ORIGINS` (comma separated).
-
-**Ports used locally.** auth 8080, collection 8081, wallet 8084, C2B 8090.
+Questions, bug reports and ideas are welcome as [issues](https://github.com/peacemakerbill/garbigo-c2b-hakiksha-service_m-pesa/issues).
