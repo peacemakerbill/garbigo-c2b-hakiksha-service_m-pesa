@@ -33,7 +33,9 @@ public class AppConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(bearerAuthInterceptor).addPathPatterns(API_PATTERN, INTERNAL_PATTERN);
+        // The settings endpoints answer to the shared service key, which their controller checks itself.
+        registry.addInterceptor(bearerAuthInterceptor).addPathPatterns(API_PATTERN, INTERNAL_PATTERN)
+                .excludePathPatterns("/internal/settings", "/internal/settings/**");
     }
 
     /**
