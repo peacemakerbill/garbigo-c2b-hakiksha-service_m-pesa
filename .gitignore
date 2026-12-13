@@ -36,3 +36,7 @@ build/
 .env
 .env.*
 !.env.example
+
+# Deploy kit: real settings stay out of Git
+deploy/env/*.env
+!deploy/env/*.env.example
